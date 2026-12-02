@@ -30,11 +30,10 @@ const Navbar = () => {
       title: 'Izolační materiály',
       to: '/products/izolacni-materialy',
       items: [
-        { to: '/products/ceska-celuloza', label: 'Česká celulóza' },
-        { to: '/products/en-tex', label: 'EN-TEX' },
-        { to: '/products/styroball', label: 'STYROBALL' },
-        { to: '/products/styroball-plus', label: 'STYROBALL PLUS' },
-        { to: '/products/tempelan', label: 'TEMPELAN - tepelná a akustická izolace' },
+        { to: '/products/ceska-celuloza-tempelan', label: 'ČESKÁ CELULÓZA - TEMPELAN - foukaná celulózová izolace' },
+        { to: '/products/en-tex', label: 'EN-TEX - foukaná bavlněná izolace' },
+        { to: '/products/styroball', label: 'STYROBALL - zásypová izolace z polystyrenu' },
+        { to: '/products/styroball-plus', label: 'STYROBALL PLUS - zásypová izolace z polystyrenu' },
         { to: '/products/izo-ball', label: 'IZO-BALL příměs do polystyrenbetonu' },
         { to: '/products/intelan', label: 'INTELAN - protipožární akustický nástřik' },
         { to: '/products/dry-cell', label: 'DRY-CELL vysoušecí hmota' },
@@ -54,18 +53,34 @@ const Navbar = () => {
     },
   ];
 
+  // Pomocná třída pro jednotný vzhled desktopových odkazů v hlavním menu
+  const navLinkClass = (path) => 
+    `relative py-1 transition-colors group ${
+      pathname === path 
+        ? "text-brand-accent font-semibold" 
+        : "text-slate-600 hover:text-brand-accent"
+    }`;
+
   return (
     <header className="bg-brand-light shadow-sm border-b border-slate-200 sticky top-0 z-50 w-full">
       <div className="w-full max-w-[1400px] mx-auto px-6 py-3 md:h-16 flex items-center justify-between">
         
-        {/* Logo */}
-        <Link href="/" onClick={closeMenu} className="flex items-center space-x-3">
-          <img 
-            src="/images/enroll-logo.webp" 
-            alt="Logo Enroll" 
-            className="h-12 md:h-14 w-auto object-contain"
-          />
-        </Link>
+         {/* Logo */}
+       <Link href="/" onClick={closeMenu} className="flex items-center space-x-2 md:space-x-3 py-2">
+          {/* První logo (enroll.webp) */}
+             <img 
+                 src="/images/enroll.webp" 
+                 alt="Logo Enroll" 
+                 className="h-8 sm:h-10 md:h-12 w-auto object-contain flex-shrink-0"
+             />
+  
+          {/* Druhé logo (logo_dlouhe.webp) - zmenšené a responzivní */}
+              <img 
+                 src="/images/logo_dlouhe.webp" 
+                 alt="Logo Enroll CZ" 
+                 className="h-8 sm:h-10 md:h-12 max-w-[150px] sm:max-w-[200px] md:max-w-[260px] w-auto object-contain flex-shrink-0"
+              />
+       </Link>
 
         {/* Tlačítko Hamburgeru (Mobilní menu) */}
         <button
@@ -87,19 +102,25 @@ const Navbar = () => {
 
         {/* Navigace pro Počítače / Desktopy */}
         <nav className="hidden md:flex items-center gap-6 font-medium text-xl text-slate-600">
-          <Link href="/" className={pathname === "/" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>Domů</Link>
-          <Link href="/about" className={pathname === "/about" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>O nás</Link>
+          <Link href="/" className={navLinkClass("/")}>
+            Domů
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
+          <Link href="/about" className={navLinkClass("/about")}>
+            O nás
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/about" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
           
           {/* Desktop Dropdown */}
-          <div className="relative group">
-            <button className="flex items-center gap-1 hover:text-brand-accent transition-colors py-2 focus:outline-none">
+          <div className="relative group py-2">
+            <button className="flex items-center gap-1 hover:text-brand-accent transition-colors focus:outline-none">
               <span>Produkty a služby</span>
               <svg className="w-4 h-4 transition-transform group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
               </svg>
             </button>
 
-            <div className="absolute left-0 mt-0 w-80 bg-brand-light border border-slate-200 rounded-md shadow-xl py-3 hidden group-hover:block z-50 max-h-[80vh] overflow-y-auto">
+            <div className="absolute left-0 mt-2 w-80 bg-brand-light border border-slate-200 rounded-md shadow-xl py-3 hidden group-hover:block z-50 max-h-[80vh] overflow-y-auto">
               {productCategories.map((category, index) => (
                 <div key={index} className="px-4 py-2">
                   {category.items ? (
@@ -115,7 +136,7 @@ const Navbar = () => {
                             className={`block px-2 py-1.5 text-sm rounded transition-colors ${
                               pathname === item.to 
                                 ? 'text-brand-accent font-semibold bg-brand-accent/10' 
-                                : 'text-slate-600 hover:bg-brand-secondary hover:text-brand-accent'
+                                : 'text-slate-600 hover:text-brand-accent hover:bg-brand-accent/5'
                             }`}
                           >
                             {item.label}
@@ -138,10 +159,22 @@ const Navbar = () => {
             </div>
           </div>
 
-          <Link href="/pricelist" className={pathname === "/pricelist" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>Ceníky</Link>
-          <Link href="/videoandphotos" className={pathname === "/videoandphotos" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>Videa a fotografie</Link>
-          <Link href="/documents" className={pathname === "/documents" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>Dokumenty</Link>
-          <Link href="/contact" className={pathname === "/contact" ? "text-brand-accent font-semibold" : "hover:text-brand-accent transition-colors"}>Kontakty</Link>
+          <Link href="/pricelist" className={navLinkClass("/pricelist")}>
+            Ceníky
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/pricelist" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
+          <Link href="/videoandphotos" className={navLinkClass("/videoandphotos")}>
+            Videa a fotografie
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/videoandphotos" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
+          <Link href="/documents" className={navLinkClass("/documents")}>
+            Dokumenty
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/documents" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
+          <Link href="/contact" className={navLinkClass("/contact")}>
+            Kontakty
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/contact" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
         </nav>
 
       </div>

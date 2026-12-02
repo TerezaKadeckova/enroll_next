@@ -60,7 +60,7 @@ function About() {
             <p className="text-brand-dark/80 leading-relaxed font-normal">
               <strong>Stroje TAJFUN i recyklace.</strong><br />
 
-              Poptávka po kvalitním zateplení rostla a bylo potřeba posunout i samotnou aplikaci. V roce 1995 proto vznikl první vlastní zafoukávací stroj <strong>TAJFUN</strong> (dnešní generace TAJFUN Uni), který se stal synonymem pro spolehlivost na stavbách.
+              Poptávka po kvalitním zateplení rostla a bylo potřeba posunout i samotnou aplikaci. V roce 1995 proto vznikl první vlastní zafoukávací stroj <strong>TAJFUN</strong> (dnešní generace TAJFUN UNI), který se stal synonymem pro spolehlivost na stavbách.
 
               O rok později, v roce 1996, firma rozšířila své portfolio o recyklaci EPS a postupně rozvinula export do celé Evropy. V roce 2001 se celá výroba přesunula do moderního areálu v Nové Vsi u Liberce, kde ENROLL CZ sídlí a tvoří dodnes.
             </p>

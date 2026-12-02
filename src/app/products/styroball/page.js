@@ -38,7 +38,7 @@ export default function StyroballPage() {
     { label: "Třída reakce na oheň", value: "Třída F (samozhášivá, prostorově stabilizovaná)" },
     { label: "Sesedavost", value: "≤ 1,0 % (nesedá v šikminách ani ve svislých stěnách)" },
     { label: "Tepelný odpor (při vrstvě 10 cm)", value: "R = 2,38 m²·K/W" },
-    { label: "Balení", value: "PE pytle o objemu 0,25 m³ (1 pytel = 0,25 m³)" }
+    { label: "Balení", value: "PE pytle o objemu 0,25 m³ (1 pytel = 0,25 m³, 250 litrů)" }
   ];
 
   return (
@@ -135,11 +135,11 @@ export default function StyroballPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 w-full">
           
           {/* 1. blok: Obrázek */}
-          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
+          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative bg-white">
             <img 
               src="/images/styroballbalik.webp" 
               alt="Balení Styroball" 
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-contain"
             />
           </div>
 

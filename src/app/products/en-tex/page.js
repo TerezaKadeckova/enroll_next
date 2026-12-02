@@ -30,18 +30,24 @@ export default function Entex() {
   ];
 
   const techParams = [
-    { label: "Součinitel tepelné vodivosti (λ)", value: "0,0387 W/(m·K)" },
-    { label: "Klasifikace reakce na oheň", value: "Třída E" },
-    { label: "Faktor difúzního odporu (μ)", value: "< 2,0" },
-    { label: "Součinitel zvukové pohltivosti", value: "αw = 1,00 (třída A)" },
-    { label: "Kritický obsah vlhkosti", value: "75 %" },
-    { label: "Obsah vlhkosti", value: "Max. 5 %" },
-    { label: "Objemová hmotnost – volně foukaná (podlahy, stropy)", value: "30 – 65 kg/m³ (dle vrstvy)" },
-    { label: "Objemová hmotnost v šikminách", value: "45 – 65 kg/m³" },
-    { label: "Objemová hmotnost ve svislých dutinách", value: "Minimálně 65 kg/m³" },
-    { label: "Balení", value: "Balíky 10 kg" },
-    { label: "Evropské technické schválení (ETA)", value: "Číslo ETA-19/0457 (vydáno 27.01.2020 TZÚS Praha s.p.)" },
-    { label: "European Assessment Document (EAD)", value: "Č. 040138-01-1201" }
+    { label: "Součinitel tepelné vodivosti", value: "0,0387 W/m.K" },
+    { label: "Klasifikace reakce na oheň", value: "třída reakce na oheň E" },
+    { label: "Faktor difúzního odporu μ", value: "< 2,0" },
+    { label: "Sesedavost při volném foukání na rovné neuzavřené ploše", value: "max. 20%" },
+    { label: "Sesedavost při správném nahutnění v šikminách nebo svislých příčkách pro objemovou hmotnost 65 kg/m³", value: "žádné sedání (≤1%) – třída SC O pro objemovou hmotnost 65 kg/m³" },
+    { label: "Sesedavost při vystavení nárazu za podmínek konstantní teploty a vlhkosti pro objemovou hmotnost 50 kg/m³", value: "Scli ≤ 6%, SD ≤ 7%" },
+    { label: "Součinitel zvukové pohltivosti", value: "αw = 1,00 třída A" },
+    { label: "Kritický obsah vlhkosti", value: "75%" },
+    { label: "Odpor proti proudění vzduchu", value: "≤ 2,5 kPa.s/m²" },
+    { label: "Obsah vlhkosti", value: "max. 5%" },
+    { label: "Objemová hmotnost volně foukaná (podlahy, stropy)", value: "30 – 65 kg/m³ (dle vrstvy)" },
+    { label: "Objemová hmotnost v šikminách", value: "45 – 65 kg/m³ (dle vrstvy)" },
+    { label: "Objemová hmotnost ve svislých dutinách", value: "minimálně 65 kg/m³" },
+    { label: "Předepsané objemové hmotnosti dle prostoru umístění izolace, aby nedošlo k sesednutí izolace", value: "viz tabulka „správných objemových hmotností“" },
+    { label: "Hygroskopické sorpční vlastnosti", value: "hygroskopické sorpční a desorpční křivky" },
+    { label: "Balení", value: "balíky 10 kg" },
+    { label: "European Assessment Document (EAD)", value: "č.040138-01-1201" },
+    { label: "ETA – Evropské technické schválení:", value: "číslo ETA-19/0457 vydané dne 27.01.2020 TZÚS Praha s.p." }
   ];
 
   return (
@@ -133,11 +139,11 @@ export default function Entex() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 w-full">
           
           {/* 1. blok: Obrázek */}
-          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
+          <div className="w-full h-[350px] md:h-[450px] overflow-hidden relative bg-white">
             <img 
               src="/images/entexbalik.webp" 
               alt="Balík EN-TEX" 
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-contain"
             />
           </div>
 

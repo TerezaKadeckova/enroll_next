@@ -90,7 +90,7 @@ export default function IntelanPage() {
     {/* Pravá polovina: Fotografie bez překryvů a ztmavení */}
     <div className="relative min-h-[320px] sm:min-h-[400px] lg:min-h-full w-full">
       <img 
-        src="/images/intelans.webp" 
+        src="/images/intelan/interier11.webp" 
         alt="Akustický a protipožární nástřik Intelan" 
         className="absolute inset-0 w-full h-full object-cover"
       />
@@ -166,8 +166,8 @@ export default function IntelanPage() {
             rel="noopener noreferrer"
             className="text-sm font-medium text-brand-accent hover:underline inline-flex items-center gap-1"
           >
-            <span>Otevřít video na YouTube (https://www.youtube.com/watch?v=wHYSWE9Zv-E)</span>
-            <span>↗</span>
+            <span>Otevřít video na YouTube</span>
+            
           </a>
         </div>
       </section>

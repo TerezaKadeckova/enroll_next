@@ -36,7 +36,7 @@ export default function StyroballplusPage() {
     { label: "Mezní teplota použití", value: "80 °C" },
     { label: "Třída reakce na oheň", value: "Třída F" },
     { label: "Speciální vlastnost", value: "Ochrana proti hmyzu, hlodavcům a škůdcům" },
-    { label: "Balení", value: "PE pytle o objemu 0,25 m³" }
+    { label: "Balení", value: "PE pytle o objemu 0,25 m³ (1 pytel = 250 litrů)" }
   ];
 
   return (
@@ -122,18 +122,18 @@ export default function StyroballplusPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 w-full">
           
           {/* 1. blok: Obrázek */}
-          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
+          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative bg-white">
             <img 
-              src="/images/styroballplusbalik.webp" 
-              alt="Balení Styroball Plus" 
-              className="w-full h-full object-cover object-center"
+              src="/images/styroballbalik.webp" 
+              alt="Balení Styroball" 
+              className="w-full h-full object-contain"
             />
           </div>
 
           {/* 2. blok: Tmavý panel */}
           <div className="w-full bg-[var(--color-brand-secondary)] text-brand-dark p-10 md:p-16 flex flex-col justify-center">
             <h3 className="font-display text-2xl md:text-3xl font-bold mb-6 text-brand-accent uppercase">
-              Hlavní přednosti PLUSu
+              Hlavní přednosti STYROBALL PLUSu
             </h3>
             <ul className="space-y-3 text-base md:text-lg text-brand-dark">
               <li className="flex items-start gap-3">

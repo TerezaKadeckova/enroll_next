@@ -16,57 +16,47 @@ function Home() {
   // Data pro 5 slidů v Hero sekci
   const slidesData = [
     {
-      image: '/images/izo-ball.webp',
-      tag: 'O nás',
-      title: (
-        <>
-          Výroba a aplikace<br />
-          <span className="text-brand-accent">špičkových foukaných tepelných izolací</span>
-        </>
-      ),
-      text: 'Nabízíme výrobou a aplikací špičkových foukaných tepelných izolací z celulózy TEMPELAN - ČESKÁ CELULÓZA nebo izolace z bavlněných vláken EN-TEX, dále pak výrobou a aplikací jedinečných tepelně izolačních materiálů z polystyrenové izolace STYROBALL a STYROBALL PLUS.',
-      primaryBtn: { text: 'Více o nás', link: '/about' },
-      secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
-    },
-    {
       image: '/images/tajfun_barvy.webp',
-      tag: 'Stroje Tajfun',
+      tag: 'Stroje TAJFUN',
       title: (
         <>
-          Aplikační stroj <br />
-          <span className="text-brand-accent">TAJFUN UNI</span>
+          Aplikační stroj<br />
+          <span className="text-brand-accent-light">TAJFUN UNI</span>
         </>
       ),
       text: 'Inovován od roku 1995, stroj Tajfun UNI je ideální pro foukání izolací do všech typů staveb. Spolehlivý, efektivní a snadno ovladatelný.',
       primaryBtn: { text: 'Více o strojích', link: '/products/tajfun-stroje' },
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
+
     {
-      image: '/images/tempelan.webp',
+      image: '/images/hmota.webp',
       tag: 'Naše materiály',
       title: (
         <>
           Ekologické izolační systémy<br />
-          <span className="text-brand-accent">Tempelan, Česká celuloza, En-Tex, Styroball, Styroball Plus</span>
+          <span className="text-brand-accent-light">ČESKÁ CELULÓZA - TEMPELAN, EN-TEX, STYROBALL, STYROBALL PLUS</span>
         </>
       ),
-      text: 'Objevujte s námi špičkové izolační materiály, které kombinují ekologii, efektivitu a dlouhou životnost. Naše produkty jsou ideální pro moderní stavebnictví.',
+      text: 'Přinášíme výrobu a aplikaci špičkových foukaných tepelných izolací. Získejte jistotu, dokonalé izolace a zdravé bydlení bez kompomisů pro Váš projekt.',
       primaryBtn: { text: 'Více o materiálech', link: '#nabidka' },
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
-    {
-      image: '/images/odborne_poradenstvi.webp',
-      tag: 'Vzdělávací institut',
+
+      {
+      image: '/images/dlane.webp',
+      tag: 'Institut přírodních izolací',
       title: (
         <>
-          Školení a workshopy <br />
-          <span className="text-brand-accent">na jednom místě</span>
+          Váš průvodce<br />
+          <span className="text-brand-accent-light">přírodními izolacemi</span>
         </>
       ),
-      text: 'Nabízíme školení a workshopy pro firmy i jednotlivce, zaměřené na aplikaci izolačních materiálů a efektivní využití našich produktů. Získejte praktické dovednosti a znalosti od odborníků.',
+      text: 'Ať už plánujete vysněný domov, rekonstruujete, nebo jste projektant či realizační firma, Institu přírodních izolací Vám poskytne  plnou podporu. Nabízíme odborné poradenství, kalkulace, přehled certifikovaných materiálů a pomoc se získáním dotací.',
       primaryBtn: { text: 'Institut', link: 'https://institut-prirodnich-izolaci.cz/' },
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
+
     {
       image: '/images/skartace.webp',
       tag: 'Ekologická likvidace dokumentů',
@@ -74,11 +64,24 @@ function Home() {
         <>
           Skartace dokumentů
           <br />
-          <span className="text-brand-accent">a písemností</span>
+          <span className="text-brand-accent-light">a písemností</span>
         </>
       ),
-      text: 'Provádíme skartace veškerých dokumentů firmám, finančním institucím, orgánům státní správy, advokátním kancelářím atd... Zajišťujeme bezpečnou a ekologickou likvidaci citlivých informací.',
-      primaryBtn: { text: 'Skartace', link: '#nabidka' },
+      text: 'Provádíme skartace veškerých dokumentů firmám, finančním institucím, orgánům státní správy, advokátním kancelářím atd. Zajišťujeme bezpečnou likvidaci citlivých informací.',
+      primaryBtn: { text: 'Skartace', link: '/services/recyklace-skartace' },
+      secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
+    },
+    {
+      image: '/images/realizace.webp',
+      tag: 'O nás',
+      title: (
+        <>
+          Výroba a aplikace<br />
+          <span className="text-brand-accent-light">špičkových foukaných tepelných izolací</span>
+        </>
+      ),
+      text: 'Inovován od roku 1995, stroj Tajfun UNI je ideální pro foukání izolací do všech typů staveb. Spolehlivý, efektivní a snadno ovladatelný.',
+      primaryBtn: { text: 'Více o nás', link: '/about' },
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
   ];
@@ -148,93 +151,95 @@ function Home() {
   return (
     <div className="w-full flex flex-col">
       
-      {/* ================= HERO SEKCE (SLIDER) ================= */}
-      <section className="relative w-full bg-brand-dark overflow-hidden [&_.swiper-button-next]:text-brand-accent [&_.swiper-button-prev]:text-brand-accent [&_.swiper-pagination-bullet-active]:bg-brand-accent [&_.swiper-pagination-bullet]:bg-brand-light">
-        <Swiper
-          modules={[Pagination, Navigation, Autoplay]}
-          spaceBetween={0}
-          slidesPerView={1}
-          navigation={true}
-          pagination={{ clickable: true }}
-          autoplay={{
-            delay: 5000,
-            disableOnInteraction: false,
-          }}
-          loop={true}
-          className="w-full"
-        >
-          {slidesData.map((slide, index) => (
-            <SwiperSlide key={index} className="relative w-full min-h-[580px] sm:min-h-[620px] md:h-[75vh] flex items-center">
-              {/* Obrázek na pozadí */}
-              <img 
-                src={slide.image} 
-                alt={slide.tag} 
-                className="absolute inset-0 w-full h-full object-cover object-center opacity-40"
-              />
-              
-              {/* Překryvný tmavý gradient */}
-              <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/50 via-brand-dark/30 sm:via-brand-dark/30 to-transparent"></div>
+       {/* ================= HERO SEKCE (SLIDER) ================= */}
+<section className="relative w-full bg-brand-dark overflow-hidden [&_.swiper-button-next]:text-brand-accent [&_.swiper-button-prev]:text-brand-accent [&_.swiper-pagination-bullet-active]:bg-brand-accent [&_.swiper-pagination-bullet]:bg-brand-light">
+  <Swiper
+    modules={[Pagination, Navigation, Autoplay]}
+    spaceBetween={0}
+    slidesPerView={1}
+    navigation={true}
+    pagination={{ clickable: true }}
+    autoplay={{
+      delay: 5000,
+      disableOnInteraction: false,
+    }}
+    loop={true}
+    className="w-full"
+  >
+    {slidesData.map((slide, index) => (
+      <SwiperSlide key={index} className="relative w-full min-h-[580px] sm:min-h-[620px] md:h-[75vh] flex items-center">
+        
+        {/* Obrázek na pozadí v plné viditelnosti */}
+        <img 
+          src={slide.image} 
+          alt={slide.tag} 
+          className="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        
+        {/* Sytý a dostatečně tmavý zelený přechod zleva pro hloubku */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0d2812] via-[#1a4d20]/90 to-transparent z-10 md:w-[85%]"></div>
+  
+        {/* Hlavní obsah */}
+        <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-16 py-12 text-brand-light space-y-4 md:space-y-6">
+          
+          {/* Štítek */}
+          <div>
+            <span className="inline-block text-[var(--color-brand-accent-light)] font-semibold tracking-wider uppercase border-b-2 border-[var(--color-brand-accent-light)] pb-0.5 text-xs sm:text-sm">
+              {slide.tag}
+            </span>
+          </div>
+          
+          {/* ZDE TO NAJDETE (Řádek cca 36): Nadpis v barvě brand-accent-light */}
+          <h1 className="font-bold tracking-tight max-w-4xl leading-tight text-2xl sm:text-4xl md:text-5xl text-[var(--color-brand-accent-light)] drop-shadow-md">
+            {slide.title}
+          </h1>
+          
+          {/* Textový popis */}
+          <p className="max-w-2xl font-normal leading-relaxed text-white/95 text-sm sm:text-base md:text-lg drop-shadow-sm">
+            {slide.text}
+          </p>
+          
+          {/* Tlačítka */}
+          <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row gap-3">
+            {slide.primaryBtn.link.startsWith('#') || slide.primaryBtn.link.startsWith('http') ? (
+              /* ZDE TO NAJDETE (Řádek cca 51 a 57): Hlavní tlačítko v barvě brand-accent-light */
+              <a 
+                href={slide.primaryBtn.link} 
+                className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
+              >
+                {slide.primaryBtn.text}
+              </a>
+            ) : (
+              <Link 
+                href={slide.primaryBtn.link} 
+                className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
+              >
+                {slide.primaryBtn.text}
+              </Link>
+            )}
 
-              {/* Hlavní obsah */}
-              <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 py-12 text-brand-light space-y-4 md:space-y-6">
-                
-                {/* Štítek */}
-                <div>
-                  <span className="inline-block text-brand-accent font-semibold tracking-wider uppercase border-b-2 border-brand-accent pb-0.5 text-xs sm:text-sm">
-                    {slide.tag}
-                  </span>
-                </div>
-                
-                {/* Nadpis */}
-                <h1 className="font-bold tracking-tight max-w-4xl leading-tight text-2xl sm:text-4xl md:text-5xl text-brand-light">
-                  {slide.title}
-                </h1>
-                
-                {/* Textový popis */}
-                <p className="max-w-2xl font-normal leading-relaxed text-brand-light/90 text-sm sm:text-base md:text-lg">
-                  {slide.text}
-                </p>
-                
-                {/* Tlačítka */}
-                <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row gap-3">
-                  {slide.primaryBtn.link.startsWith('#') || slide.primaryBtn.link.startsWith('http') ? (
-                    <a 
-                      href={slide.primaryBtn.link} 
-                      className="bg-brand-accent hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
-                    >
-                      {slide.primaryBtn.text}
-                    </a>
-                  ) : (
-                    <Link 
-                      href={slide.primaryBtn.link} 
-                      className="bg-brand-accent hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
-                    >
-                      {slide.primaryBtn.text}
-                    </Link>
-                  )}
+            {slide.secondaryBtn.link.startsWith('#') || slide.secondaryBtn.link.startsWith('http') ? (
+              <a 
+                href={slide.secondaryBtn.link} 
+                className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
+              >
+                {slide.secondaryBtn.text}
+              </a>
+            ) : (
+              <Link 
+                href={slide.secondaryBtn.link} 
+                className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
+              >
+                {slide.secondaryBtn.text}
+              </Link>
+            )}
+          </div>
 
-                  {slide.secondaryBtn.link.startsWith('#') || slide.secondaryBtn.link.startsWith('http') ? (
-                    <a 
-                      href={slide.secondaryBtn.link} 
-                      className="bg-brand-light/10 hover:bg-brand-light/20 backdrop-blur-md text-brand-light font-bold px-6 py-3 rounded-xl border border-brand-light/20 transition-all text-center text-sm sm:text-base"
-                    >
-                      {slide.secondaryBtn.text}
-                    </a>
-                  ) : (
-                    <Link 
-                      href={slide.secondaryBtn.link} 
-                      className="bg-brand-light/10 hover:bg-brand-light/20 backdrop-blur-md text-brand-light font-bold px-6 py-3 rounded-xl border border-brand-light/20 transition-all text-center text-sm sm:text-base"
-                    >
-                      {slide.secondaryBtn.text}
-                    </Link>
-                  )}
-                </div>
-
-              </div>
-            </SwiperSlide>
-          ))}
-        </Swiper>
-      </section>
+        </div>
+      </SwiperSlide>
+    ))}
+  </Swiper>
+</section>
 
       {/* ================= INOVAČNÍ / PŘEDSTAVOVACÍ SEKCE ================= */}
       <section className="w-full bg-brand-light py-16 md:py-24 border-b border-brand-secondary/60">
