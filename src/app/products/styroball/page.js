@@ -196,7 +196,7 @@ export default function StyroballPage() {
           {/* 4. blok: Obrázek */}
           <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
             <img 
-              src="/images/tempelan-hero.webp" 
+              src="/images/aplikace_styroball.webp" 
               alt="Aplikace Styroballu" 
               className="w-full h-full object-cover object-center"
             />

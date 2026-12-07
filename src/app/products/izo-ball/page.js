@@ -182,9 +182,9 @@ export default function IzoballPage() {
           {/* 4. blok: Obrázek */}
           <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
             <img 
-              src="/images/tempelan-hero.webp" 
+              src="/images/aplikace_styroball.webp" 
               alt="Pokládka polystyrenbetonu" 
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full objectcover object-center"
             />
           </div>
 
