@@ -25,39 +25,35 @@ export default function Tepelnacerpadla() {
   return (
     <div className="w-full flex flex-col text-brand-dark bg-[var(--color-brand-light)]">
       
-    {/* 1. SEKCE: Hero sekce se stylovým podkresem textů */}
-<section className="relative w-full h-[60vh] md:h-[75vh] flex items-center justify-center overflow-hidden">
+    {/* 1. SEKCE: Hero sekce se světlým Glassmorphismem u spodní hrany */}
+<section className="relative w-full h-[65vh] md:h-[80vh] flex items-end justify-center overflow-hidden pb-8 md:pb-12">
+  {/* Pozadí - fotka */}
   <img 
     src="/images/cerpadla/EVI1.webp" 
     alt="Tepelná čerpadla KOLANT" 
     className="absolute inset-0 w-full h-full object-cover z-0"
   />
-  {/* Jemné celkové ztmavení pozadí */}
-  <div className="absolute bg-black/20 inset-0 z-10"></div>
   
-  <div className="relative z-20 text-center px-6 max-w-5xl flex flex-col items-center gap-3">
-    
-    {/* 1. Řádek: Hlavní nadpis */}
-    <div className="bg-slate-900/80 backdrop-blur-sm px-6 py-3 rounded-2xl shadow-lg border border-white/10 inline-block">
-      <h1 className="font-display text-2xl md:text-[42px] font-bold text-brand-accent tracking-tight uppercase leading-tight">
+  {/* Světlá karta z matného skla posunutá dolů */}
+  <div className="relative z-20 px-6 w-full max-w-4xl mx-auto flex justify-center">
+    <div className="bg-gray-100/75 backdrop-blur-xl border border-white/80 rounded-3xl p-6 md:p-10 shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] text-center max-w-3xl w-full">
+      
+      {/* Hlavní nadpis v barvě brand-accent */}
+      <h1 className="font-display text-2xl md:text-[42px] font-bold text-brand-accent tracking-tight mb-3 uppercase leading-tight">
         Tepelná čerpadla KOLANT
       </h1>
-    </div>
-
-    {/* 2. Řádek: Podnadpis */}
-    <div className="bg-slate-900/80 backdrop-blur-sm px-5 py-2.5 rounded-2xl shadow-lg border border-white/10 inline-block">
-      <p className="text-base md:text-xl font-medium text-white uppercase tracking-wide">
+      
+      {/* Podnadpis */}
+      <p className="text-base md:text-lg font-medium text-brand-dark/90 mb-3 uppercase tracking-wide">
         Komplexní řešení pro vytápění, chlazení a ohřev TUV
       </p>
-    </div>
-
-    {/* 3. Řádek: Doplňkový text */}
-    <div className="bg-slate-900/80 backdrop-blur-sm px-4 py-2 rounded-xl shadow-lg border border-white/10 inline-block">
-      <p className="text-xs md:text-sm font-normal text-gray-200 uppercase tracking-wider">
+      
+      {/* Doplňkový text */}
+      <p className="text-xs md:text-sm font-normal text-brand-dark/75 uppercase tracking-wider">
         Špičková EVI technologie • spolehlivý provoz až do -35 °C • invertorové kompresory Mitsubishi
       </p>
-    </div>
 
+    </div>
   </div>
 </section>
 
@@ -259,56 +255,73 @@ export default function Tepelnacerpadla() {
         </div>
       </section>
 
-      {/* 6. SEKCE: Fotogalerie čerpadel s modálním oknem */}
-      <section className="w-full max-w-[1400px] mx-auto px-6 py-16 md:py-24 border-t border-brand-secondary">
-        <div className="text-center mb-12">
-          <h2 className="font-display text-3xl md:text-[36px] font-bold text-brand-dark mb-4">
-            Fotogalerie tepelných čerpadel
-          </h2>
-          
-        </div>
+      {/* 6. SEKCE: Fotogalerie čerpadel s modálním oknem a názvem */}
+<section className="w-full max-w-[1400px] mx-auto px-6 py-16 md:py-24 border-t border-brand-secondary">
+  <div className="text-center mb-12">
+    <h2 className="font-display text-3xl md:text-[36px] font-bold text-brand-dark mb-4">
+      Fotogalerie tepelných čerpadel
+    </h2>
+  </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
-          {galleryImages.map((img, index) => (
-            <div 
-              key={index} 
-              onClick={() => setActiveImage(img)}
-              className="group relative h-72 rounded-xl overflow-hidden shadow-md border border-brand-secondary bg-white flex items-center justify-center p-4 cursor-pointer transition-all duration-300 hover:shadow-xl"
-            >
-              <img 
-                src={img.src} 
-                alt={img.alt} 
-                className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
-              />
-            </div>
-          ))}
+  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+    {galleryImages.map((img, index) => (
+      <div 
+        key={index} 
+        onClick={() => setActiveImage(img)}
+        className="group relative rounded-xl overflow-hidden shadow-md border border-brand-secondary bg-white p-4 cursor-pointer transition-all duration-300 hover:shadow-xl flex flex-col justify-between"
+      >
+        {/* Obrázek */}
+        <div className="h-56 w-full flex items-center justify-center overflow-hidden">
+          <img 
+            src={img.src} 
+            alt={img.alt} 
+            className="max-h-full max-w-full object-contain transition-transform duration-500 group-hover:scale-105"
+          />
         </div>
-      </section>
+        
+        {/* Název obrázku dole */}
+        <div className="mt-4 pt-3 border-t border-brand-secondary/40 text-center">
+          <p className="text-sm font-semibold text-brand-dark group-hover:text-brand-accent transition-colors">
+            {img.alt}
+          </p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
 
-      {/* MODÁLNÍ OKNO PRO ZVĚTŠENÍ OBRÁZKU */}
-      {activeImage && (
-        <div 
-          onClick={() => setActiveImage(null)}
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
-        >
-          <div className="relative max-w-5xl max-h-[90vh] w-full flex items-center justify-center">
-            <button 
-              onClick={() => setActiveImage(null)}
-              className="absolute -top-12 right-0 text-white text-3xl font-bold hover:text-brand-accent transition-colors p-2"
-              aria-label="Zavřít"
-            >
-              ✕
-            </button>
-            
-            <img 
-              src={activeImage.src} 
-              alt={activeImage.alt} 
-              className="max-w-full max-h-[85vh] object-contain rounded-lg shadow-2xl border-2 border-brand-secondary bg-white p-2"
-              onClick={(e) => e.stopPropagation()}
-            />
-          </div>
-        </div>
-      )}
+{/* MODÁLNÍ OKNO PRO ZVĚTŠENÍ OBRÁZKU */}
+{activeImage && (
+  <div 
+    onClick={() => setActiveImage(null)}
+    className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 md:p-8"
+  >
+    <div 
+      className="relative max-w-5xl max-h-[90vh] w-full flex flex-col items-center justify-center bg-brand-primary rounded-2xl p-6 shadow-2xl border border-brand-secondary"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button 
+        onClick={() => setActiveImage(null)}
+        className="absolute top-4 right-4 text-brand-dark text-2xl font-bold hover:text-brand-accent transition-colors p-2 bg-brand-secondary/50 rounded-full w-10 h-10 flex items-center justify-center"
+        aria-label="Zavřít"
+      >
+        ✕
+      </button>
+      
+      <div className="max-w-full max-h-[75vh] flex items-center justify-center mb-4">
+        <img 
+          src={activeImage.src} 
+          alt={activeImage.alt} 
+          className="max-w-full max-h-[70vh] object-contain rounded-lg"
+        />
+      </div>
+
+      <h3 className="font-display text-lg md:text-xl font-bold text-brand-dark text-center">
+        {activeImage.alt}
+      </h3>
+    </div>
+  </div>
+)}
 
     </div>
   );

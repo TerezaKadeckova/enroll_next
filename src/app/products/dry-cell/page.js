@@ -132,8 +132,8 @@ export default function DrycellPage() {
           {/* 1. blok: Obrázek */}
           <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
             <img 
-              src="/images/drycell-aplikace.webp" 
-              alt="Aplikace DRY-CELL" 
+              src="/images/drycell_baliky.webp" 
+              alt="balíky DRY-CELL" 
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -278,17 +278,6 @@ export default function DrycellPage() {
             </p>
           </div>
 
-          <a
-            href="/documents/drycell-letak.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-3 bg-brand-dark text-white font-semibold px-6 py-3 rounded-md hover:bg-black transition-colors shrink-0"
-          >
-            <svg className="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l-3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5a2 2 0 012 2v14a2 2 0 01-2 2z" />
-            </svg>
-            Stáhnout leták (PDF)
-          </a>
         </div>
 
         <div className="bg-brand-primary rounded-xl shadow-md overflow-hidden border border-brand-secondary">

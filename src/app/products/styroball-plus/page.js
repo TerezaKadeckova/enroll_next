@@ -280,7 +280,7 @@ export default function StyroballplusPage() {
           </div>
 
           <a
-            href="/documents/styroball-plus-letak.pdf"
+            href="/documents/styroball-plus-info.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 bg-brand-dark text-white font-semibold px-6 py-3 rounded-md hover:bg-black transition-colors shrink-0"
@@ -288,7 +288,7 @@ export default function StyroballplusPage() {
             <svg className="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l-3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5a2 2 0 012 2v14a2 2 0 01-2 2z" />
             </svg>
-            Stáhnout leták & technické specifikace (PDF)
+            Stáhnout leták (PDF)
           </a>
         </div>
 

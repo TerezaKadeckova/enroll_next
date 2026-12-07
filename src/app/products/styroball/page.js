@@ -293,7 +293,7 @@ export default function StyroballPage() {
           </div>
 
           <a
-            href="/documents/styroball-letak.pdf"
+            href="/documents/styroball-info.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 bg-brand-dark text-white font-semibold px-6 py-3 rounded-md hover:bg-black transition-colors shrink-0"

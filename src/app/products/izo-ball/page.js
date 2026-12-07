@@ -343,7 +343,7 @@ export default function IzoballPage() {
 
           <div className="flex flex-wrap gap-4 shrink-0">
             <a
-              href="/documents/izoball-navod.pdf"
+              href="/documents/izo-ball-info.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-3 bg-brand-accent text-brand-dark font-bold px-6 py-3 rounded-md shadow-md hover:opacity-90 transition-opacity"
@@ -351,19 +351,9 @@ export default function IzoballPage() {
               <svg className="w-5 h-5 text-brand-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l-3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5a2 2 0 012 2v14a2 2 0 01-2 2z" />
               </svg>
-              Stáhnout návod na přípravu (PDF)
+              Stáhnout návod na přípravu a leták (PDF)
             </a>
-            <a
-              href="/documents/izoball-letak.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-3 bg-brand-dark text-white font-semibold px-6 py-3 rounded-md hover:bg-black transition-colors"
-            >
-              <svg className="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l-3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5a2 2 0 012 2v14a2 2 0 01-2 2z" />
-              </svg>
-              Stáhnout produktový leták (PDF)
-            </a>
+            
           </div>
         </div>
       </section>
