@@ -33,12 +33,14 @@ function Contact() {
         },
         body: JSON.stringify({
           access_key: "656cd40c-4aa6-4dc4-919c-0faf3451eab6", // <--- SEM VLOŽTE SVŮJ KLÍČ Z WEB3FORMS
-          subject: "Nová zpráva z webu Enoll CZ",
-          from_name: "Web Enoll CZ",
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          message: formData.message,
+          subject: "Nová zpráva z webu ENROLL CZ",
+          from_name: "Web ENROLL CZ",
+          replyto: formData.email,
+          "Upozornění": "Přišla nová zpráva z kontaktního formuláře na webu ENROLL CZ.",
+          "Jméno a příjmení": formData.name,
+          "E-mail": formData.email,
+          "Telefon": formData.phone || "Neuvedeno",
+          "Zpráva": formData.message,
         }),
       });
 
