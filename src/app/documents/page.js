@@ -53,8 +53,16 @@ export default function Page() {
       product: "Aplikační stroje TAJFUN UNI",
       items: [
         { title: "Info leták", type: "PDF", link: "/documents/tajfun-uni-info.pdf" },
+        { title: "Náhradní díly ke stroji Tajfun", type: "PDF", link: "/documents/tajfun-ND.pdf" },
       ]
-    }
+    },
+    {
+    product: "Aplikační stroje TAJFUN KLASIK",
+      items: [
+        { title: "Info leták", type: "PDF", link: "/documents/tajfun-klasik-info.pdf" },
+      ]
+    },
+    
   ];
 
   // Filtrování podle vyhledávání

@@ -351,7 +351,7 @@ export default function TajfunPage() {
 
         <div className="text-center">
           <a
-            href="/documents/tajfun-nahradni-dily.pdf"
+            href="/documents/tajfun-ND.pdf"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-3 bg-brand-dark text-white font-semibold px-8 py-3 rounded-md hover:bg-black transition-colors"
