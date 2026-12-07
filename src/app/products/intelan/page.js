@@ -179,8 +179,8 @@ export default function IntelanPage() {
           {/* 1. blok: Obrázek */}
           <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
             <img 
-              src="/images/intelan-aplikace.webp" 
-              alt="Aplikace nástřiku Intelan" 
+              src="/images/intelan_detail-1.webp" 
+              alt="Detail nástřiku Intelan" 
               className="w-full h-full object-cover object-center"
             />
           </div>
@@ -238,8 +238,8 @@ export default function IntelanPage() {
           {/* 4. blok: Obrázek */}
           <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
             <img 
-              src="/images/tempelan-hero.webp" 
-              alt="Detail struktury nástřiku" 
+              src="/images/intelan2.webp" 
+              alt="Struktura nástřiku" 
               className="w-full h-full object-cover object-center"
             />
           </div>

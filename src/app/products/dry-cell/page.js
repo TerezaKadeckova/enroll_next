@@ -189,11 +189,11 @@ export default function DrycellPage() {
           </div>
 
           {/* 4. blok: Obrázek */}
-          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative">
+          <div className="w-full h-[380px] md:h-[480px] overflow-hidden relative bg-white flex items-center justify-center p-6">
             <img 
-              src="/images/tempelan-hero.webp" 
-              alt="Detail hmoty DRY-CELL" 
-              className="w-full h-full object-cover object-center"
+              src="/images/drycell_ruce.webp" 
+              alt="Detail hmoty DRY-CELL v rukou" 
+              className="w-full h-full object-contain object-center"
             />
           </div>
 
