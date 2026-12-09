@@ -63,24 +63,24 @@ const Navbar = () => {
 
   return (
     <header className="bg-brand-light shadow-sm border-b border-slate-200 sticky top-0 z-50 w-full">
-      <div className="w-full max-w-[1400px] mx-auto px-6 py-3 md:h-16 flex items-center justify-between">
+      <div className="w-full max-w-[1400px] mx-auto px-4 lg:px-6 py-2.5 lg:h-16 flex items-center justify-between gap-2">
         
-         {/* Logo */}
-       <Link href="/" onClick={closeMenu} className="flex items-center space-x-2 md:space-x-3 py-2">
+        {/* Logo */}
+        <Link href="/" onClick={closeMenu} className="flex items-center space-x-1.5 lg:space-x-3 py-1 shrink-0">
           {/* První logo (enroll.webp) */}
-             <img 
-                 src="/images/enroll.webp" 
-                 alt="Logo Enroll" 
-                 className="h-8 sm:h-10 md:h-12 w-auto object-contain flex-shrink-0"
-             />
+          <img 
+            src="/images/enroll.webp" 
+            alt="Logo Enroll" 
+            className="h-7 sm:h-9 md:h-8 lg:h-11 w-auto object-contain flex-shrink-0"
+          />
   
-          {/* Druhé logo (logo_dlouhe.webp) - zmenšené a responzivní */}
-              <img 
-                 src="/images/logo_dlouhe.webp" 
-                 alt="Logo Enroll CZ" 
-                 className="h-8 sm:h-10 md:h-12 max-w-[150px] sm:max-w-[200px] md:max-w-[260px] w-auto object-contain flex-shrink-0"
-              />
-       </Link>
+          {/* Druhé logo (logo_dlouhe.webp) */}
+          <img 
+            src="/images/logo_dlouhe.webp" 
+            alt="Logo Enroll CZ" 
+            className="h-7 sm:h-9 md:h-8 lg:h-11 max-w-[120px] sm:max-w-[170px] md:max-w-[130px] lg:max-w-[220px] w-auto object-contain flex-shrink-0"
+          />
+        </Link>
 
         {/* Tlačítko Hamburgeru (Mobilní menu) */}
         <button
@@ -101,7 +101,7 @@ const Navbar = () => {
         </button>
 
         {/* Navigace pro Počítače / Desktopy */}
-        <nav className="hidden md:flex items-center gap-6 font-medium text-xl text-slate-600">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-6 font-medium md:text-xs lg:text-base xl:text-lg text-slate-600 whitespace-nowrap">
           <Link href="/" className={navLinkClass("/")}>
             Domů
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />

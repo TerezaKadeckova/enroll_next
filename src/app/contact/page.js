@@ -232,7 +232,7 @@ function Contact() {
                 <label htmlFor="consent" className="text-xs sm:text-sm text-brand-dark/80 leading-snug cursor-pointer">
                   Odesláním formuláře souhlasím se zpracováním osobních údajů dle{' '}
                   <Link href="/gdpr" className="text-brand-accent hover:underline font-medium">
-                    Zásady ochrany osobních údajů (GDPR)
+                    Zásad ochrany osobních údajů (GDPR)
                   </Link>{' '}
                   a beru na vědomí{' '}
                   <Link href="/termsandconditions" className="text-brand-accent hover:underline font-medium">
