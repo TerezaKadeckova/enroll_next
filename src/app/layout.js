@@ -1,4 +1,5 @@
 import Navbar from "@/components/navbar";
+import Footer from "@/components/footer";
 import "./globals.css"; // Tady se načítá váš Tailwind
 
 export const metadata = {
@@ -20,9 +21,7 @@ export default function RootLayout({ children }) {
         </main>
 
         {/* Patička webu */}
-        <footer className="bg-brand-dark text-brand-light py-6 border-t border-slate-800 text-center text-sm w-full">
-          <p>&copy; {new Date().getFullYear()} Enroll CZ spol. s r.o. Všechna práva vyhrazena.</p>
-        </footer>
+        <Footer />
 
       </body>
     </html>

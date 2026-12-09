@@ -8,15 +8,19 @@ function Contact() {
     name: '',
     email: '',
     phone: '',
-    message: ''
+    message: '',
+    consent: false
   });
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState({ success: null, message: '' });
 
   const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    const { name, value, type, checked } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: type === 'checkbox' ? checked : value
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -32,7 +36,7 @@ function Contact() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "656cd40c-4aa6-4dc4-919c-0faf3451eab6", // <--- SEM VLOŽTE SVŮJ KLÍČ Z WEB3FORMS
+          access_key: "656cd40c-4aa6-4dc4-919c-0faf3451eab6",
           subject: "Nová zpráva z webu ENROLL CZ",
           from_name: "Web ENROLL CZ",
           replyto: formData.email,
@@ -41,6 +45,7 @@ function Contact() {
           "E-mail": formData.email,
           "Telefon": formData.phone || "Neuvedeno",
           "Zpráva": formData.message,
+          "Souhlas se zpracováním údajů": formData.consent ? "Ano (odsouhlaseno)" : "Ne"
         }),
       });
 
@@ -51,7 +56,7 @@ function Contact() {
           success: true, 
           message: 'Děkujeme! Vaše zpráva byla úspěšně odeslána. Brzy se vám ozveme.' 
         });
-        setFormData({ name: '', email: '', phone: '', message: '' });
+        setFormData({ name: '', email: '', phone: '', message: '', consent: false });
       } else {
         setSubmitResult({ 
           success: false, 
@@ -211,6 +216,30 @@ function Contact() {
                   className="w-full px-4 py-2.5 bg-brand-light border border-brand-secondary rounded-xl text-brand-dark focus:outline-none focus:ring-2 focus:ring-brand-accent transition-all"
                   placeholder="Vaše zpráva..."
                 ></textarea>
+              </div>
+
+              {/* POVINNÝ CHECKBOX PRO GDPR A OBCHODNÍ PODMÍNKY */}
+              <div className="flex items-start gap-3 pt-1">
+                <input
+                  type="checkbox"
+                  id="consent"
+                  name="consent"
+                  required
+                  checked={formData.consent}
+                  onChange={handleChange}
+                  className="mt-1 w-4 h-4 accent-[var(--color-brand-accent)] rounded border-brand-secondary cursor-pointer"
+                />
+                <label htmlFor="consent" className="text-xs sm:text-sm text-brand-dark/80 leading-snug cursor-pointer">
+                  Odesláním formuláře souhlasím se zpracováním osobních údajů dle{' '}
+                  <Link href="/gdpr" className="text-brand-accent hover:underline font-medium">
+                    Zásady ochrany osobních údajů (GDPR)
+                  </Link>{' '}
+                  a beru na vědomí{' '}
+                  <Link href="/termsandconditions" className="text-brand-accent hover:underline font-medium">
+                    Všeobecné podmínky
+                  </Link>
+                  . *
+                </label>
               </div>
 
               <button
