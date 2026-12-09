@@ -58,7 +58,7 @@ function Home() {
     },
 
     {
-      image: '/images/skartace.webp',
+      image: '/images/hero_skartace.webp',
       tag: 'Ekologická likvidace dokumentů',
       title: (
         <>
@@ -376,11 +376,11 @@ function Home() {
                   className="bg-brand-primary rounded-2xl border border-brand-secondary/80 shadow-md shadow-brand-shadow/60 hover:shadow-xl hover:border-brand-accent/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
                 >
                   <div>
-                    <div className="w-full h-48 bg-brand-secondary/40 overflow-hidden relative">
+                    <div className="w-full h-48 bg-white overflow-hidden relative flex items-center justify-center p-4 border-b border-brand-secondary/50">
                       <img 
                         src={item.image} 
                         alt={item.title} 
-                        className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        className="w-full h-full object-contain object-center group-hover:scale-105 transition-transform duration-500"
                       />
                     </div>
 
