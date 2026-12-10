@@ -5,6 +5,9 @@ import "./globals.css"; // Tady se načítá váš Tailwind
 export const metadata = {
   title: "Enroll CZ",
   description: "Enroll CZ spol. s r.o.",
+  icons: {
+    icon: "/images/favicon_enroll.png",
+  },
 };
 
 export default function RootLayout({ children }) {
