@@ -61,7 +61,7 @@ export default function PartnersMap({ items = [], activePartnerId, onSelectPartn
   const defaultCenter = [49.8175, 15.473];
 
   return (
-    <div className="h-[460px] w-full rounded-2xl overflow-hidden z-0">
+    <div className="h-[460px] w-full rounded-2xl overflow-hidden z-0 isolation-isolate">
       <MapContainer
         key={mapKey}
         center={defaultCenter}

@@ -180,7 +180,7 @@ const Navbar = () => {
 
       {/* Rozbalovací Mobilní / Tabletové Menu */}
       {isOpen && (
-        <nav className="lg:hidden bg-brand-primary text-black px-6 py-4 flex flex-col space-y-2 font-medium shadow-lg max-h-[80vh] overflow-y-auto">
+        <nav className="relative z-[1100] lg:hidden bg-brand-primary text-black px-6 py-4 flex flex-col space-y-2 font-medium shadow-lg max-h-[80vh] overflow-y-auto">
           <Link 
             href="/" 
             onClick={closeMenu} 
