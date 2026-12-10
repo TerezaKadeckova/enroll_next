@@ -15,6 +15,15 @@ const defaultIcon = L.icon({
   shadowSize: [41, 41],
 });
 
+// Přibližné hranice České republiky (jihozápad -> severovýchod)
+const CZECH_BOUNDS = [
+  [48.45, 11.95],
+  [51.15, 18.95],
+];
+
+const CZECH_CENTER = [49.8175, 15.473];
+const DEFAULT_ZOOM = 7;
+
 function MapFocusController({ items, activePartnerId }) {
   const map = useMap();
 
@@ -24,7 +33,11 @@ function MapFocusController({ items, activePartnerId }) {
     try {
       if (activePartnerId != null) {
         const selected = items.find((item) => item.id === activePartnerId);
-        if (selected && typeof selected.lat === "number" && typeof selected.lng === "number") {
+        if (
+          selected &&
+          typeof selected.lat === "number" &&
+          typeof selected.lng === "number"
+        ) {
           map.flyTo([selected.lat, selected.lng], 12, { duration: 0.6 });
         }
         return;
@@ -37,7 +50,13 @@ function MapFocusController({ items, activePartnerId }) {
       if (validCoords.length === 1) {
         map.setView(validCoords[0], 11);
       } else if (validCoords.length > 1) {
-        map.fitBounds(validCoords, { padding: [36, 36], maxZoom: 12 });
+        map.fitBounds(validCoords, {
+          padding: [36, 36],
+          minZoom: DEFAULT_ZOOM,
+          maxZoom: 12,
+        });
+      } else {
+        map.setView(CZECH_CENTER, DEFAULT_ZOOM);
       }
     } catch {
       // Ignoruje přechodový stav při rychlém HMR překreslení
@@ -58,14 +77,16 @@ export default function PartnersMap({ items = [], activePartnerId, onSelectPartn
     [items]
   );
 
-  const defaultCenter = [49.8175, 15.473];
-
   return (
-    <div className="h-[460px] w-full rounded-2xl overflow-hidden z-0 isolation-isolate">
+    <div className="relative h-[460px] w-full rounded-2xl overflow-hidden z-0 isolation-isolate">
       <MapContainer
         key={mapKey}
-        center={defaultCenter}
-        zoom={7}
+        center={CZECH_CENTER}
+        zoom={DEFAULT_ZOOM}
+        minZoom={7}
+        maxZoom={17}
+        maxBounds={CZECH_BOUNDS}
+        maxBoundsViscosity={1.0}
         scrollWheelZoom={true}
         className="h-full w-full"
       >
