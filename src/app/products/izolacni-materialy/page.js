@@ -52,7 +52,7 @@ export default function IzolacniMaterialyPage() {
       title: "DRY-CELL",
       desc: "Vysoce účinná vysoušecí hmota a systém pro řešení vlhkosti ve stavebních konstrukcích.",
       to: "/products/dry-cell",
-      img: "/images/enroll-logo.webp"
+      img: "/images/drycells.webp"
     }
   ];
 
@@ -120,7 +120,7 @@ export default function IzolacniMaterialyPage() {
                   <img 
                     src={item.img} 
                     alt={item.title} 
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                    className="w-full h-full object-contain bg-white transition-transform duration-500 hover:scale-105"
                   />
                 </div>
                 

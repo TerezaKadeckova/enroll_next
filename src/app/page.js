@@ -6,6 +6,8 @@ import Link from 'next/link';
 import { Swiper, SwiperSlide } from 'swiper/react';
 // Import modulů Swiperu
 import { Pagination, Navigation, Autoplay } from 'swiper/modules';
+// Import dat realizací
+import { realizations } from '@/data/realizations';
 
 // Import základních CSS stylů Swiperu
 import 'swiper/css';
@@ -43,7 +45,7 @@ function Home() {
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
 
-      {
+    {
       image: '/images/dlane.webp',
       tag: 'Institut přírodních izolací',
       title: (
@@ -131,7 +133,7 @@ function Home() {
     {
       title: 'Recyklace a skartace',
       desc: 'Ekologická likvidace dokumentů a recyklace materiálů.',
-      image: '/images/recyklace_skartace.webp',
+      image: '/images/hero_skartace.webp',
       link: '/services/recyklace-skartace',
     },
     {
@@ -151,95 +153,94 @@ function Home() {
   return (
     <div className="w-full flex flex-col">
       
-       {/* ================= HERO SEKCE (SLIDER) ================= */}
-<section className="relative w-full bg-brand-dark overflow-hidden [&_.swiper-button-next]:text-brand-accent [&_.swiper-button-prev]:text-brand-accent [&_.swiper-pagination-bullet-active]:bg-brand-accent [&_.swiper-pagination-bullet]:bg-brand-light">
-  <Swiper
-    modules={[Pagination, Navigation, Autoplay]}
-    spaceBetween={0}
-    slidesPerView={1}
-    navigation={true}
-    pagination={{ clickable: true }}
-    autoplay={{
-      delay: 5000,
-      disableOnInteraction: false,
-    }}
-    loop={true}
-    className="w-full"
-  >
-    {slidesData.map((slide, index) => (
-      <SwiperSlide key={index} className="relative w-full min-h-[580px] sm:min-h-[620px] md:h-[75vh] flex items-center">
+      {/* ================= HERO SEKCE (SLIDER) ================= */}
+      <section className="relative w-full bg-brand-dark overflow-hidden [&_.swiper-button-next]:text-brand-accent [&_.swiper-button-prev]:text-brand-accent [&_.swiper-pagination-bullet-active]:bg-brand-accent [&_.swiper-pagination-bullet]:bg-brand-light">
+        <Swiper
+          modules={[Pagination, Navigation, Autoplay]}
+          spaceBetween={0}
+          slidesPerView={1}
+          navigation={true}
+          pagination={{ clickable: true }}
+          autoplay={{
+            delay: 5000,
+            disableOnInteraction: false,
+          }}
+          loop={true}
+          className="w-full"
+        >
+          {slidesData.map((slide, index) => (
+            <SwiperSlide key={index} className="relative w-full min-h-[580px] sm:min-h-[620px] md:h-[75vh] flex items-center">
+              
+              {/* Obrázek na pozadí v plné viditelnosti */}
+              <img 
+                src={slide.image} 
+                alt={slide.tag} 
+                className="absolute inset-0 w-full h-full object-cover object-center"
+              />
+              
+              {/* Sytý a dostatečně tmavý zelený přechod zleva pro hloubku */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0d2812] via-[#1a4d20]/90 to-transparent z-10 md:w-[85%]"></div>
         
-        {/* Obrázek na pozadí v plné viditelnosti */}
-        <img 
-          src={slide.image} 
-          alt={slide.tag} 
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        
-        {/* Sytý a dostatečně tmavý zelený přechod zleva pro hloubku */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0d2812] via-[#1a4d20]/90 to-transparent z-10 md:w-[85%]"></div>
-  
-        {/* Hlavní obsah */}
-        <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-16 py-12 text-brand-light space-y-4 md:space-y-6">
-          
-          {/* Štítek */}
-          <div>
-            <span className="inline-block text-[var(--color-brand-accent-light)] font-semibold tracking-wider uppercase border-b-2 border-[var(--color-brand-accent-light)] pb-0.5 text-xs sm:text-sm">
-              {slide.tag}
-            </span>
-          </div>
-          
-          {/* ZDE TO NAJDETE (Řádek cca 36): Nadpis v barvě brand-accent-light */}
-          <h1 className="font-bold tracking-tight max-w-4xl leading-tight text-2xl sm:text-4xl md:text-5xl text-[var(--color-brand-accent-light)] drop-shadow-md">
-            {slide.title}
-          </h1>
-          
-          {/* Textový popis */}
-          <p className="max-w-2xl font-normal leading-relaxed text-white/95 text-sm sm:text-base md:text-lg drop-shadow-sm">
-            {slide.text}
-          </p>
-          
-          {/* Tlačítka */}
-          <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row gap-3">
-            {slide.primaryBtn.link.startsWith('#') || slide.primaryBtn.link.startsWith('http') ? (
-              /* ZDE TO NAJDETE (Řádek cca 51 a 57): Hlavní tlačítko v barvě brand-accent-light */
-              <a 
-                href={slide.primaryBtn.link} 
-                className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
-              >
-                {slide.primaryBtn.text}
-              </a>
-            ) : (
-              <Link 
-                href={slide.primaryBtn.link} 
-                className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
-              >
-                {slide.primaryBtn.text}
-              </Link>
-            )}
+              {/* Hlavní obsah */}
+              <div className="relative z-20 w-full max-w-[1400px] mx-auto px-6 md:px-16 py-12 text-brand-light space-y-4 md:space-y-6">
+                
+                {/* Štítek */}
+                <div>
+                  <span className="inline-block text-[var(--color-brand-accent-light)] font-semibold tracking-wider uppercase border-b-2 border-[var(--color-brand-accent-light)] pb-0.5 text-xs sm:text-sm">
+                    {slide.tag}
+                  </span>
+                </div>
+                
+                {/* Nadpis */}
+                <h1 className="font-bold tracking-tight max-w-4xl leading-tight text-2xl sm:text-4xl md:text-5xl text-[var(--color-brand-accent-light)] drop-shadow-md">
+                  {slide.title}
+                </h1>
+                
+                {/* Textový popis */}
+                <p className="max-w-2xl font-normal leading-relaxed text-white/95 text-sm sm:text-base md:text-lg drop-shadow-sm">
+                  {slide.text}
+                </p>
+                
+                {/* Tlačítka */}
+                <div className="pt-2 sm:pt-4 flex flex-col sm:flex-row gap-3">
+                  {slide.primaryBtn.link.startsWith('#') || slide.primaryBtn.link.startsWith('http') ? (
+                    <a 
+                      href={slide.primaryBtn.link} 
+                      className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
+                    >
+                      {slide.primaryBtn.text}
+                    </a>
+                  ) : (
+                    <Link 
+                      href={slide.primaryBtn.link} 
+                      className="bg-[var(--color-brand-accent-light)] hover:opacity-90 text-brand-dark font-bold px-6 py-3 rounded-xl shadow-xl transition-all text-center text-sm sm:text-base"
+                    >
+                      {slide.primaryBtn.text}
+                    </Link>
+                  )}
 
-            {slide.secondaryBtn.link.startsWith('#') || slide.secondaryBtn.link.startsWith('http') ? (
-              <a 
-                href={slide.secondaryBtn.link} 
-                className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
-              >
-                {slide.secondaryBtn.text}
-              </a>
-            ) : (
-              <Link 
-                href={slide.secondaryBtn.link} 
-                className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
-              >
-                {slide.secondaryBtn.text}
-              </Link>
-            )}
-          </div>
+                  {slide.secondaryBtn.link.startsWith('#') || slide.secondaryBtn.link.startsWith('http') ? (
+                    <a 
+                      href={slide.secondaryBtn.link} 
+                      className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
+                    >
+                      {slide.secondaryBtn.text}
+                    </a>
+                  ) : (
+                    <Link 
+                      href={slide.secondaryBtn.link} 
+                      className="bg-brand-dark/90 hover:bg-brand-dark backdrop-blur-md text-white font-bold px-6 py-3 rounded-xl border border-white/20 transition-all text-center text-sm sm:text-base shadow-lg"
+                    >
+                      {slide.secondaryBtn.text}
+                    </Link>
+                  )}
+                </div>
 
-        </div>
-      </SwiperSlide>
-    ))}
-  </Swiper>
-</section>
+              </div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </section>
 
       {/* ================= INOVAČNÍ / PŘEDSTAVOVACÍ SEKCE ================= */}
       <section className="w-full bg-brand-light py-16 md:py-24 border-b border-brand-secondary/60">
@@ -355,7 +356,7 @@ function Home() {
       </section>
 
       {/* ================= SEKCE NABÍDKY ================= */}
-      <section id="nabidka" className="w-full bg-brand-light py-16 md:py-24">
+      <section id="nabidka" className="w-full bg-brand-light py-16 md:py-24 border-b border-brand-secondary/60">
         <div className="max-w-[1400px] mx-auto px-6 space-y-16">
           
           <div className="space-y-8">
@@ -446,6 +447,80 @@ function Home() {
             </div>
           </div>
 
+        </div>
+      </section>
+
+      {/* ================= SEKCE REALIZACE ================= */}
+      <section className="w-full bg-brand-light py-16 md:py-24 border-b border-brand-secondary/60">
+        <div className="max-w-[1400px] mx-auto px-6 space-y-8">
+          <div className="border-b border-brand-secondary pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div>
+              <span className="text-brand-accent font-semibold uppercase tracking-wider text-sm">
+                Ukázky naší práce
+              </span>
+              <h2 className="font-bold text-brand-dark text-3xl md:text-4xl mt-1">
+                Realizace zateplení
+              </h2>
+            </div>
+
+            <Link
+              href="/videoandphotos"
+              className="inline-flex items-center gap-2 bg-brand-accent hover:opacity-90 text-brand-dark font-bold px-5 py-2.5 rounded-xl shadow-md transition-all text-sm w-fit"
+            >
+              Všechny fotografie a videa &rarr;
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {realizations.slice(0, 4).map((item) => {
+              const coverPhoto = item.photos?.[0];
+              return (
+                <Link
+                  key={item.id}
+                  href="/videoandphotos"
+                  className="bg-brand-primary rounded-2xl border border-brand-secondary/80 shadow-md shadow-brand-shadow/60 hover:shadow-xl hover:border-brand-accent/50 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between overflow-hidden group"
+                >
+                  <div>
+                    <div className="w-full h-48 bg-brand-secondary/40 overflow-hidden relative">
+                      {coverPhoto && (
+                        <img
+                          src={coverPhoto.src}
+                          alt={coverPhoto.alt || item.title}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                        />
+                      )}
+                      <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        {item.application && (
+                          <span className="px-2.5 py-1 rounded-full bg-brand-dark/85 text-white text-xs font-bold backdrop-blur-sm">
+                            {item.application}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+
+                    <div className="p-5 space-y-2.5">
+                      {item.region && (
+                        <div className="text-xs font-semibold text-brand-accent uppercase tracking-wider">
+                          {item.region}
+                        </div>
+                      )}
+                      <h3 className="font-bold text-lg text-brand-dark group-hover:text-brand-accent transition-colors leading-snug">
+                        {item.title}
+                      </h3>
+                      <p className="text-sm opacity-80 leading-relaxed font-normal line-clamp-3">
+                        {item.summary}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="px-5 pb-5 pt-2 flex items-center justify-between text-sm font-semibold text-brand-dark group-hover:text-brand-accent transition-colors">
+                    <span>Prohlédnout galerii</span>
+                    <span className="transform group-hover:translate-x-1 transition-transform">&rarr;</span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
         </div>
       </section>
 
