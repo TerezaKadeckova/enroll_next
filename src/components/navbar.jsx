@@ -37,7 +37,6 @@ const Navbar = () => {
         { to: '/products/izo-ball', label: 'IZO-BALL příměs do polystyrenbetonu' },
         { to: '/products/intelan', label: 'INTELAN - protipožární akustický nástřik' },
         { to: '/products/dry-cell', label: 'DRY-CELL vysoušecí hmota' },
-        
       ],
     },
     {
@@ -53,7 +52,6 @@ const Navbar = () => {
     },
   ];
 
-  // Pomocná třída pro jednotný vzhled desktopových odkazů v hlavním menu
   const navLinkClass = (path) => 
     `relative py-1 transition-colors group ${
       pathname === path 
@@ -67,26 +65,23 @@ const Navbar = () => {
         
         {/* Logo */}
         <Link href="/" onClick={closeMenu} className="flex items-center space-x-1.5 lg:space-x-3 py-1 shrink-0">
-          {/* První logo (enroll.webp) */}
           <img 
             src="/images/enroll.webp" 
             alt="Logo Enroll" 
-            className="h-7 sm:h-9 md:h-8 lg:h-11 w-auto object-contain flex-shrink-0"
+            className="h-8 sm:h-9 lg:h-11 w-auto object-contain flex-shrink-0"
           />
-  
-          {/* Druhé logo (logo_dlouhe.webp) */}
           <img 
             src="/images/logo_dlouhe.webp" 
             alt="Logo Enroll CZ" 
-            className="h-7 sm:h-9 md:h-8 lg:h-11 max-w-[120px] sm:max-w-[170px] md:max-w-[130px] lg:max-w-[220px] w-auto object-contain flex-shrink-0"
+            className="h-8 sm:h-9 lg:h-11 max-w-[140px] sm:max-w-[180px] lg:max-w-[200px] xl:max-w-[230px] w-auto object-contain flex-shrink-0"
           />
         </Link>
 
-        {/* Tlačítko Hamburgeru (Mobilní menu) */}
+        {/* Tlačítko Hamburgeru (Mobilní a tabletové menu do 1024 px) */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           type="button"
-          className="md:hidden p-2 text-slate-600 hover:text-brand-accent focus:outline-none rounded-md transition-colors"
+          className="lg:hidden p-2 text-slate-600 hover:text-brand-accent focus:outline-none rounded-md transition-colors"
           aria-label="Toggle menu"
         >
           {isOpen ? (
@@ -101,7 +96,7 @@ const Navbar = () => {
         </button>
 
         {/* Navigace pro Počítače / Desktopy */}
-        <nav className="hidden md:flex items-center gap-3 lg:gap-5 xl:gap-6 font-medium md:text-xs lg:text-base xl:text-lg text-slate-600 whitespace-nowrap">
+        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-lg text-slate-600 whitespace-nowrap">
           <Link href="/" className={navLinkClass("/")}>
             Domů
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
@@ -120,7 +115,7 @@ const Navbar = () => {
               </svg>
             </button>
 
-            <div className="absolute left-0 mt-2 w-80 bg-brand-light border border-slate-200 rounded-md shadow-xl py-3 hidden group-hover:block z-50 max-h-[80vh] overflow-y-auto">
+            <div className="absolute left-0 mt-2 w-80 bg-brand-light border border-slate-200 rounded-md shadow-xl py-3 hidden group-hover:block z-50 max-h-[80vh] overflow-y-auto whitespace-normal">
               {productCategories.map((category, index) => (
                 <div key={index} className="px-4 py-2">
                   {category.items ? (
@@ -146,11 +141,11 @@ const Navbar = () => {
                     </>
                   ) : (
                     <Link
-                        href={category.to}
-                        className={`block text-xs font-bold uppercase tracking-wider py-1.5 transition-colors ${
+                      href={category.to}
+                      className={`block text-xs font-bold uppercase tracking-wider py-1.5 transition-colors ${
                         pathname === category.to ? 'text-brand-accent' : 'text-slate-900 hover:text-brand-accent'
-                        }`}
-                        >
+                      }`}
+                    >
                       {category.title}
                     </Link>
                   )}
@@ -171,6 +166,10 @@ const Navbar = () => {
             Dokumenty
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/documents" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
           </Link>
+          <Link href="/partners" className={navLinkClass("/partners")}>
+            Partneři
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/partners" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
           <Link href="/contact" className={navLinkClass("/contact")}>
             Kontakty
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/contact" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
@@ -179,9 +178,9 @@ const Navbar = () => {
 
       </div>
 
-      {/* Rozbalovací Mobilní Menu */}
+      {/* Rozbalovací Mobilní / Tabletové Menu */}
       {isOpen && (
-        <nav className="md:hidden bg-brand-primary text-black px-6 py-4 flex flex-col space-y-2 font-medium shadow-lg max-h-[80vh] overflow-y-auto">
+        <nav className="lg:hidden bg-brand-primary text-black px-6 py-4 flex flex-col space-y-2 font-medium shadow-lg max-h-[80vh] overflow-y-auto">
           <Link 
             href="/" 
             onClick={closeMenu} 
@@ -261,6 +260,7 @@ const Navbar = () => {
           <Link href="/pricelist" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/pricelist' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Ceníky</Link>
           <Link href="/videoandphotos" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/videoandphotos' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Videa a fotografie</Link>
           <Link href="/documents" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/documents' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Dokumenty</Link>
+          <Link href="/partners" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/partners' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Partneři</Link>
           <Link href="/contact" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/contact' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Kontakty</Link>
         </nav>
       )}

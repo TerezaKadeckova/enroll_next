@@ -65,7 +65,7 @@ export default function Tepelnacerpadla() {
           </h2>
           <div className="text-base md:text-[18px] text-brand-dark/80 space-y-4 leading-relaxed text-left md:text-center">
             <p>
-              Společnost <strong>ENROLL</strong> je přímým dovozcem tepelných čerpadel a má výhradní obchodní zastoupení čínského výrobce <strong>KOLANT</strong>, který patří mezi střední až větší firmy. Velikost firmy vytváří dostatek finančních zdrojů pro vlastní vývoj a sledování nejnovějších trendů ve vývoji tepelných čerpadel. Tepelná čerpadla KOLANT tak drží krok se světovou špičkou.
+              Společnost <strong>ENROLL CZ</strong> je přímým dovozcem tepelných čerpadel a má výhradní obchodní zastoupení čínského výrobce <strong>KOLANT</strong>, který patří mezi střední až větší firmy. Velikost firmy vytváří dostatek finančních zdrojů pro vlastní vývoj a sledování nejnovějších trendů ve vývoji tepelných čerpadel. Tepelná čerpadla KOLANT tak drží krok se světovou špičkou.
             </p>
             <p>
               Tepelná čerpadla KOLANT mají automatickou regulaci výkonu v závislosti na vnější teplotě a teplotě vody v akumulační nádrži nebo v topném systému. Výstup na ovládání pomocí Wi-Fi je samozřejmostí.
