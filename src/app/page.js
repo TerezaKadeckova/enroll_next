@@ -54,7 +54,7 @@ function Home() {
           <span className="text-brand-accent-light">přírodními izolacemi</span>
         </>
       ),
-      text: 'Ať už plánujete vysněný domov, rekonstruujete, nebo jste projektant či realizační firma, Institu přírodních izolací Vám poskytne  plnou podporu. Nabízíme odborné poradenství, kalkulace, přehled certifikovaných materiálů a pomoc se získáním dotací.',
+      text: 'Ať už plánujete vysněný domov, rekonstruujete, nebo jste projektant či realizační firma, Institut přírodních izolací Vám poskytne  plnou podporu. Nabízíme odborné poradenství, kalkulace, přehled certifikovaných materiálů a pomoc se získáním dotací.',
       primaryBtn: { text: 'Institut', link: 'https://institut-prirodnich-izolaci.cz/' },
       secondaryBtn: { text: 'Kontaktujte nás', link: '/contact' },
     },
@@ -257,7 +257,7 @@ function Home() {
             </h2>
 
             <p className="text-brand-dark/80 text-base sm:text-lg leading-relaxed max-w-2xl font-normal">
-              Společnost <strong className="font-semibold text-brand-dark">ENROLL CZ spol. s r.o.</strong> vytváří moderní řešení při zateplení a ekologii. Snažíme se odrážet náš lidský a udržitelný přístup.
+              Společnost <strong className="font-semibold text-brand-dark">ENROLL CZ spol. s r.o.</strong> vytváří moderní řešení pro zateplení a ekologii. Snažíme se odrážet náš lidský a udržitelný přístup.
             </p>
 
             <div className="pt-2 flex flex-wrap gap-4">
