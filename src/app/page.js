@@ -8,6 +8,8 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import { Pagination, Navigation, Autoplay } from 'swiper/modules';
 // Import dat realizací
 import { realizations } from '@/data/realizations';
+// Import PD2027
+import Pf2027Banner from "@/components/Pf2027Banner.jsx";
 
 // Import základních CSS stylů Swiperu
 import 'swiper/css';
@@ -241,6 +243,8 @@ function Home() {
           ))}
         </Swiper>
       </section>
+      {/* ================= PF2027 ================= */}
+      <Pf2027Banner />
 
       {/* ================= INOVAČNÍ / PŘEDSTAVOVACÍ SEKCE ================= */}
       <section className="w-full bg-brand-light py-16 md:py-24 border-b border-brand-secondary/60">

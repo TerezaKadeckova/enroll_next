@@ -119,6 +119,13 @@ function Contact() {
             <p><span className="font-medium">Pondělí až pátek:</span> 7.00 - 15.30 hod.</p>
             <p><span className="font-medium">Výdej materiálu:</span> POUZE od 8.00 – 10.30 hod. a od 11.00 - 14.00 hod.</p>
           </div>
+            {/* Vánoční otevírací doba */}
+          <div className="space-y-2">
+            <h3 className="font-semibold text-brand-dark font-display text-lg">Vánoční otevírací doba</h3>
+            <p> Od <strong>19. 12. 2026</strong> do <strong>3. 1. 2027</strong> bude provozovna z důvodu vánočních svátků uzavřena</p>
+            
+          </div>
+          
         </div>
 
 

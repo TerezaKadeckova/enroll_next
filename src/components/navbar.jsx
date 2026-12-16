@@ -96,7 +96,7 @@ const Navbar = () => {
         </button>
 
         {/* Navigace pro Počítače / Desktopy */}
-        <nav className="hidden lg:flex items-center gap-4 xl:gap-6 font-medium text-sm xl:text-lg text-slate-600 whitespace-nowrap">
+        <nav className="hidden lg:flex items-center gap-3.5 xl:gap-5 font-medium text-sm xl:text-base text-slate-600 whitespace-nowrap">
           <Link href="/" className={navLinkClass("/")}>
             Domů
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
@@ -169,6 +169,10 @@ const Navbar = () => {
           <Link href="/partners" className={navLinkClass("/partners")}>
             Partneři
             <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/partners" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
+          </Link>
+          <Link href="/career" className={navLinkClass("/career")}>
+            Kariéra
+            <span className={`absolute bottom-0 left-0 w-full h-0.5 bg-brand-accent transition-transform duration-200 ${pathname === "/career" ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} />
           </Link>
           <Link href="/contact" className={navLinkClass("/contact")}>
             Kontakty
@@ -261,6 +265,7 @@ const Navbar = () => {
           <Link href="/videoandphotos" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/videoandphotos' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Videa a fotografie</Link>
           <Link href="/documents" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/documents' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Dokumenty</Link>
           <Link href="/partners" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/partners' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Partneři</Link>
+          <Link href="/career" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/career' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Kariéra</Link>
           <Link href="/contact" onClick={closeMenu} className={`py-2 rounded-md px-3 transition-colors ${pathname === '/contact' ? 'text-brand-accent font-bold bg-black/15' : 'hover:text-brand-accent hover:bg-black/5'}`}>Kontakty</Link>
         </nav>
       )}
