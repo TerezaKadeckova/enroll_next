@@ -33,7 +33,7 @@ export default function CareerPage() {
             </h2>
             <p className="text-brand-dark/90 text-base sm:text-lg leading-relaxed">
               V <strong className="font-semibold text-brand-dark">ENROLL CZ</strong> v Nové
-              Vsi vyrábíme přírodní izolace a foukací stroje{" "}
+              Vsi vyrábíme přírodní izolace a aplikační stroje{" "}
               <strong className="font-semibold text-brand-dark">TAJFUN</strong>. Zakládáme
               si na férové domluvě, klidném ranním režimu a partě, kde se na sebe můžeme
               spolehnout. Vyberte si pozici, která vám sedne:
