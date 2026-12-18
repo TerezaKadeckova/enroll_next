@@ -52,6 +52,15 @@ function Contact() {
       const result = await response.json();
 
       if (result.success) {
+        // Měření konverze Google Ads po úspěšném odeslání formuláře
+        if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+          window.gtag('event', 'conversion', {
+            'send_to': 'AW-18522077899/BQ-iCOvB284dEMv1gYBF',
+            'value': 1.0,
+            'currency': 'CZK'
+          });
+        }
+
         setSubmitResult({ 
           success: true, 
           message: 'Děkujeme! Vaše zpráva byla úspěšně odeslána. Brzy se vám ozveme.' 
@@ -76,7 +85,7 @@ function Contact() {
   return (
     <div className="w-full flex flex-col bg-brand-secondary text-brand-dark max-w-7xl mx-auto px-4 py-12">
      
-      <h1 className="mb-8 text-center md:text-left text-brand-dark font-display text-3xl md:text-4xl font-bold">
+      <h1 className="mb-8 text-center md:text-left font-display text-3xl sm:text-4xl md:text-[52px] font-bold text-brand-accent tracking-tight uppercase leading-tight">
         Kontaktujte nás
       </h1>
 
@@ -119,11 +128,10 @@ function Contact() {
             <p><span className="font-medium">Pondělí až pátek:</span> 7.00 - 15.30 hod.</p>
             <p><span className="font-medium">Výdej materiálu:</span> POUZE od 8.00 – 10.30 hod. a od 11.00 - 14.00 hod.</p>
           </div>
-            {/* Vánoční otevírací doba */}
+          {/* Vánoční otevírací doba */}
           <div className="space-y-2">
             <h3 className="font-semibold text-brand-dark font-display text-lg">Vánoční otevírací doba</h3>
             <p> Od <strong>19. 12. 2026</strong> do <strong>3. 1. 2027</strong> bude provozovna z důvodu vánočních svátků uzavřena</p>
-            
           </div>
           
         </div>
